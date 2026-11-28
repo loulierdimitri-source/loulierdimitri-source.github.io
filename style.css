@@ -142,3 +142,14 @@ video { width: 100%; border-radius: var(--rayon); box-shadow: 0 12px 40px rgba(3
   .entete .conteneur { padding: 10px 0; }
 }
 .texte a, .texte code { overflow-wrap: anywhere; }
+
+/* offre de lancement Attesto */
+.carte.mise-en-avant { border: 2px solid var(--bleu); box-shadow: 0 10px 30px rgba(30,90,168,.15); position: relative; }
+.badge-lancement { display: inline-block; background: #F59E0B; color: #fff; font-weight: 800; font-size: .85rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; letter-spacing: .02em; }
+.prix { display: flex; align-items: baseline; gap: 14px; margin: 4px 0 6px; }
+.prix-barre { font-size: 1.6rem; color: var(--gris-clair); text-decoration: line-through; font-weight: 700; }
+.prix-lancement { font-size: 3rem; font-weight: 800; color: var(--bleu); line-height: 1; }
+.prix-detail { color: var(--gris); }
+.offre-hero { display: inline-block; margin-top: 18px; background: rgba(245,158,11,.18); border: 1px solid rgba(251,191,36,.7); color: #FDE68A; padding: 10px 14px; border-radius: 10px; text-decoration: none; font-size: .95rem; }
+.offre-hero strong { color: #fff; }
+.offre-hero:hover { background: rgba(245,158,11,.28); }
