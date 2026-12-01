@@ -153,3 +153,6 @@ video { width: 100%; border-radius: var(--rayon); box-shadow: 0 12px 40px rgba(3
 .offre-hero { display: inline-block; margin-top: 18px; background: rgba(245,158,11,.18); border: 1px solid rgba(251,191,36,.7); color: #FDE68A; padding: 10px 14px; border-radius: 10px; text-decoration: none; font-size: .95rem; }
 .offre-hero strong { color: #fff; }
 .offre-hero:hover { background: rgba(245,158,11,.28); }
+
+.option-service { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+@media (max-width: 860px) { .option-service { grid-template-columns: 1fr; } }
