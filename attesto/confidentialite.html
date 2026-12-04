@@ -25,7 +25,7 @@
 <main class="texte">
 <div class="etroit">
   <h1>Politique de confidentialité d'Attesto</h1>
-  <p class="maj">Dernière mise à jour : 1er décembre 2026 (mise en service) · <a href="#english">English version below</a></p>
+  <p class="maj">Dernière mise à jour : 4 décembre 2026 (protection des données Google détaillée) · <a href="#english">English version below</a></p>
 
   <div class="encadre">
     <p><strong>En résumé :</strong> Attesto fonctionne entièrement sur votre ordinateur. Vos adhérents restent dans votre fichier, les mails partent de la boîte mail de votre association, et aucune donnée n'est envoyée au développeur ni à un serveur d'Attesto (il n'y en a pas), sauf si vous lui confiez vous-même votre liste pour la mise en service.</p>
@@ -63,10 +63,15 @@
   <h3>Partage des données</h3>
   <p>Aucune donnée de votre compte Google n'est partagée, transférée, vendue ou communiquée à qui que ce soit, ni au développeur, ni à un tiers, ni à un service d'intelligence artificielle. Elle n'est jamais utilisée pour de la publicité ni pour entraîner des modèles d'intelligence artificielle. Les mails partent directement de votre ordinateur vers Google, et n'arrivent qu'aux destinataires que vous avez choisis.</p>
   <h3>Protection des données</h3>
+  <p>Les données sensibles concernées sont le jeton d'accès fourni par Google et le contenu des mails envoyés. Attesto les protège ainsi :</p>
   <ul>
-    <li>Le jeton fourni par Google est rangé dans le <strong>gestionnaire d'identifiants de Windows</strong>, sur votre ordinateur, protégé par votre session Windows. Il n'est jamais écrit dans votre fichier Excel ni dans un fichier texte.</li>
-    <li>Toutes les communications avec Google sont chiffrées (HTTPS). La connexion utilise la méthode officielle de Google pour les applications de bureau (OAuth 2.0 avec PKCE).</li>
-    <li>Attesto n'a pas de serveur : aucune donnée Google n'est stockée ailleurs que sur votre ordinateur.</li>
+    <li><strong>Chiffrement sur l'ordinateur :</strong> le jeton de connexion longue durée (« refresh token ») est rangé dans le <strong>gestionnaire d'identifiants de Windows</strong>, qui le chiffre avec la protection des données de Windows (DPAPI), liée à votre compte Windows. Il n'est jamais écrit en clair : ni dans votre fichier Excel, ni dans un fichier texte, ni dans un journal.</li>
+    <li><strong>Jeton temporaire en mémoire seulement :</strong> le jeton d'accès de courte durée (1 heure) reste uniquement dans la mémoire d'Attesto pendant son utilisation. Il n'est jamais enregistré sur le disque et disparaît à la fermeture.</li>
+    <li><strong>Chiffrement pendant le transfert :</strong> toutes les communications avec Google (connexion, jetons, envoi des mails) passent par HTTPS (TLS), uniquement vers les serveurs officiels de Google.</li>
+    <li><strong>Connexion sécurisée :</strong> Attesto utilise la méthode recommandée par Google pour les applications de bureau : OAuth 2.0 avec PKCE (S256), un paramètre « state » contre la falsification de requêtes, et un retour local sur l'ordinateur (127.0.0.1). Votre mot de passe Google n'est jamais vu ni enregistré par Attesto.</li>
+    <li><strong>Accès minimum :</strong> Attesto ne demande que l'autorisation d'envoyer des mails (<code>gmail.send</code>). Il ne peut pas lire votre boîte.</li>
+    <li><strong>Aucun accès extérieur :</strong> Attesto n'a pas de serveur. Aucune donnée Google n'est stockée ailleurs que sur votre ordinateur, et le développeur n'y a aucun accès. Les jetons ne figurent jamais dans les messages d'erreur ni dans les questions envoyées via « Poser une question ».</li>
+    <li><strong>Révocation à tout moment :</strong> le bouton « Se déconnecter » retire l'accès auprès de Google et efface le jeton de l'ordinateur.</li>
   </ul>
   <h3>Conservation et suppression</h3>
   <ul>
@@ -99,7 +104,7 @@
 
   <section id="english" lang="en" style="padding:0">
   <h1>Attesto Privacy Policy</h1>
-  <p class="maj">Last updated: December 1, 2026</p>
+  <p class="maj">Last updated: December 4, 2026</p>
 
   <div class="encadre">
     <p><strong>Summary:</strong> Attesto runs entirely on your computer. Member data stays in your file, emails are sent from your association's own mailbox, and no data is sent to the developer or to any Attesto server (there is none), unless the association itself chooses to send its member list for the optional setup service.</p>
@@ -126,11 +131,16 @@
   <p>The permission is used only to send, from the user's own Gmail account, the emails the user explicitly asks Attesto to send: membership certificates (PDF attachment) to the members of the user's association, payment reminders, and a test email. Every email is triggered by a click of the user, who chooses the recipients. The email address is used only for display in the settings.</p>
   <h3>Data sharing and transfer</h3>
   <p>No Google user data (raw, aggregated or anonymized) is shared, transferred, sold or disclosed to anyone: not to the developer, not to any third party, not to any AI/ML service. It is never used for advertising or to develop, improve or train AI/ML models. Emails go directly from the user's computer to Google, and only reach the recipients chosen by the user.</p>
-  <h3>Data protection</h3>
+  <h3 id="data-protection">Data protection</h3>
+  <p>The sensitive data handled by Attesto are the OAuth tokens issued by Google and the content of the emails the user sends. Attesto protects them with the following mechanisms:</p>
   <ul>
-    <li>The OAuth refresh token issued by Google is stored in the <strong>Windows Credential Manager</strong> on the user's computer, protected by the user's Windows session. It is never written to the Excel file or to any plain-text file.</li>
-    <li>All communications with Google are encrypted (HTTPS). Sign-in uses Google's recommended flow for installed applications (OAuth 2.0 with PKCE and a loopback redirect).</li>
-    <li>Attesto has no backend server: no Google user data is stored anywhere other than the user's own computer.</li>
+    <li><strong>Encryption at rest:</strong> the OAuth refresh token is stored in the <strong>Windows Credential Manager</strong>, which encrypts it with the Windows Data Protection API (DPAPI), bound to the user's Windows account. It is never stored in plain text: not in the Excel file, not in any text file, not in any log.</li>
+    <li><strong>Short-lived access tokens kept in memory only:</strong> access tokens (valid for 1 hour) are kept only in the application's memory while in use. They are never written to disk and are discarded when Attesto closes.</li>
+    <li><strong>Encryption in transit:</strong> all communications with Google (sign-in, token exchange, sending emails) use HTTPS (TLS), exclusively to Google's official endpoints (accounts.google.com, oauth2.googleapis.com, gmail.googleapis.com).</li>
+    <li><strong>Secure authorization flow:</strong> sign-in uses Google's recommended flow for installed applications: OAuth 2.0 authorization code with PKCE (S256), a “state” parameter against request forgery, and a loopback redirect (127.0.0.1). Attesto never sees or stores the user's Google password.</li>
+    <li><strong>Least privilege:</strong> Attesto only requests the <code>gmail.send</code> scope (plus <code>openid</code>/<code>email</code>). It cannot read the user's mailbox.</li>
+    <li><strong>No remote access:</strong> Attesto has no backend server. No Google user data is stored anywhere other than the user's own computer, and the developer has no access to it. Tokens are never included in error messages, logs or support requests sent through the “Poser une question” (Ask a question) feature.</li>
+    <li><strong>Revocation:</strong> the “Se déconnecter” (Sign out) button revokes the token at Google and deletes it from the computer.</li>
   </ul>
   <h3>Data retention and deletion</h3>
   <ul>
