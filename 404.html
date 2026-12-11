@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script>
+/* Liens abîmés (mot collé au lien par Facebook, etc.) : on renvoie vers la bonne page */
+(function(){var p=decodeURIComponent(location.pathname).toLowerCase();
+var r=[["/modele-attestation-adhesion","/modele-attestation-adhesion/"],["/attesto","/attesto/"],["/cgv","/cgv.html"],["/mentions","/mentions-legales.html"]];
+for(var i=0;i<r.length;i++){if(p.indexOf(r[i][0])===0){location.replace(r[i][1]+location.search);return;}}})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page introuvable · Dimitri LOULIER</title>
