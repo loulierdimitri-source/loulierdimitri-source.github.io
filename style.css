@@ -156,3 +156,17 @@ video { width: 100%; border-radius: var(--rayon); box-shadow: 0 12px 40px rgba(3
 
 .option-service { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
 @media (max-width: 860px) { .option-service { grid-template-columns: 1fr; } }
+
+/* section « Mon histoire » : ciel étoilé */
+section.histoire { background: #12307A url(img/ciel-etoile.jpg) center / cover no-repeat; padding: 96px 0; }
+.histoire-cadre { max-width: 720px; background: rgba(8,22,60,.84); border-radius: 18px; padding: 40px 44px; color: #DCE6F7; }
+.histoire-cadre .surtitre { color: #F4C542; }
+.histoire-cadre h2 { color: #fff; }
+.histoire-cadre a { color: #F4C542; font-weight: 700; }
+.histoire-cadre blockquote { margin: 28px 0; padding: 0; font-size: 1.35rem; line-height: 1.35; font-weight: 700; color: #fff; }
+.histoire-cadre blockquote span { color: #F4C542; }
+.histoire-fin { margin: 0; }
+@media (max-width: 700px) {
+  section.histoire { background-image: url(img/ciel-etoile-mobile.jpg); padding: 48px 0; }
+  .histoire-cadre { padding: 28px 22px; }
+}
