@@ -170,3 +170,13 @@ section.histoire { background: #12307A url(img/ciel-etoile.jpg) center / cover n
   section.histoire { background-image: url(img/ciel-etoile-mobile.jpg); padding: 48px 0; }
   .histoire-cadre { padding: 28px 22px; }
 }
+
+/* questions fréquentes */
+.faq { margin-top: 24px; display: grid; gap: 12px; }
+.faq details { background: var(--fond); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 14px 20px; }
+section.alt .faq details { background: #fff; }
+.faq summary { cursor: pointer; font-weight: 700; color: var(--bleu-fonce); list-style: none; position: relative; padding-right: 28px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: -2px; font-size: 1.4rem; color: var(--bleu); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 10px 0 0; color: var(--gris); }
